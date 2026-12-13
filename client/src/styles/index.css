@@ -1,0 +1,43 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --bg: #f8f6f1; --surface: #ffffff; --surface2: #eef7f2; --ink: #1d2421; --muted: #59655f;
+  --line: #e4e2da; --accent: #13825a; --accent-ink: #ffffff; --mint: #a8e6c9;
+  --shadow: 0 10px 30px -18px rgb(30 60 45 / .28);
+  color-scheme: light;
+}
+.dark {
+  --bg: #0d1110; --surface: #12201a; --surface2: #183027; --ink: #f2f7f4; --muted: #a0b0a8;
+  --line: #233a30; --accent: #3ee6a0; --accent-ink: #06150e; --mint: #3ee6a0;
+  --shadow: 0 0 34px -16px rgb(62 230 160 / .28);
+  color-scheme: dark;
+}
+@theme inline {
+  --color-bg: var(--bg); --color-surface: var(--surface); --color-surface2: var(--surface2);
+  --color-ink: var(--ink); --color-muted: var(--muted); --color-line: var(--line);
+  --color-accent: var(--accent); --color-accent-ink: var(--accent-ink); --color-mint: var(--mint);
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Outfit", "Inter", system-ui, sans-serif;
+}
+html { scroll-behavior: smooth; scroll-padding-top: 90px; }
+body { background: var(--bg); color: var(--ink); font-family: var(--font-sans); -webkit-font-smoothing: antialiased; }
+h1, h2, h3, h4 { font-family: var(--font-display); letter-spacing: -0.015em; }
+
+@utility btn {
+  @apply inline-flex cursor-pointer items-center justify-center gap-2 rounded-full px-5 py-2.5 text-sm font-semibold transition active:scale-95 disabled:cursor-not-allowed disabled:opacity-50;
+}
+
+@layer components {
+  .card { @apply rounded-3xl border border-line bg-surface p-5; box-shadow: var(--shadow); }
+  .card-hover { @apply transition duration-300 hover:-translate-y-1 hover:border-accent; }
+  .btn-primary { @apply btn bg-accent text-accent-ink hover:brightness-110; }
+  .btn-ghost { @apply btn border border-line bg-surface text-ink hover:border-accent hover:text-accent; }
+  .input { @apply w-full rounded-2xl border border-line bg-surface px-4 py-2.5 text-sm text-ink outline-none placeholder:text-muted focus:border-accent focus:ring-2 focus:ring-accent/25; }
+  .chip { @apply cursor-pointer rounded-full border border-line px-4 py-2 text-sm text-muted transition hover:border-accent; }
+  .chip-on { @apply border-accent bg-accent font-semibold text-accent-ink; }
+  .icon-btn { @apply inline-flex size-10 shrink-0 cursor-pointer items-center justify-center rounded-full border border-line bg-surface transition hover:border-accent hover:text-accent; }
+  .skeleton { @apply animate-pulse rounded-2xl bg-surface2; }
+}
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; scroll-behavior: auto !important; } }
